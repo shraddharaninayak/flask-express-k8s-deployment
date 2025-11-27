@@ -1,12 +1,27 @@
+// index.js (frontend)
+
 const express = require('express');
+
 const app = express();
 
-app.get('/', (req, res) => {
-  res.send('Hello from Express Frontend!');
+// K8s backend service URL
+const BACKEND_URL =
+  process.env.BACKEND_URL || 'http://express-backend-service:3000/';
+
+app.get('/', async (req, res) => {
+  try {
+    const response = await fetch(BACKEND_URL);   // await is inside async fn
+    const text = await response.text();
+    res.send(`Frontend received response from backend: ${text}`);
+  } catch (err) {
+    const response = await fetch('http://express-backend-service:3000/');
+    res.status(500).send('Error calling backend');
+  }
 });
 
-app.listen(3000, '0.0.0.0', () => {
-  console.log('Frontend running on port 3000');
+const port = process.env.PORT || 5000;
+app.listen(port, () => {
+  console.log(`Frontend listening on port ${port}`);
 });
 
-const response = await fetch('http://localhost:5000/');
+

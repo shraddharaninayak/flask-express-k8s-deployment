@@ -3,9 +3,10 @@ kind: Service
 metadata:
   name: express-backend-service
 spec:
-  type: ClusterIP
   selector:
-    app: express-backend
+    app: express-backend     # must match the pod label above
   ports:
-    - port: 3000
-      targetPort: 3000
+    - name: http
+      port: 3000             # what the frontend uses
+      targetPort: 5000       # forwards to container port 5000
+  type: ClusterIP

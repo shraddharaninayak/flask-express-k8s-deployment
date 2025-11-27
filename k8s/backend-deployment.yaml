@@ -6,14 +6,15 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: express-backend
+      app: express-backend        # selector
   template:
     metadata:
       labels:
-        app: express-backend
+        app: express-backend      # pod label must match selector
     spec:
       containers:
-      - name: express-backend
-        image: express-backend:latest
-        ports:
-        - containerPort: 3000
+        - name: express-backend
+          image: express-backend:latest
+          ports:
+            - name: http
+              containerPort: 5000  # gunicorn listens here

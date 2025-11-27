@@ -13,7 +13,14 @@ spec:
         app: flask-frontend
     spec:
       containers:
-      - name: flask-frontend
-        image: flask-frontend:latest
-        ports:
-        - containerPort: 5000
+        - name: flask-frontend
+          image: flask-frontend:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: BACKEND_URL
+              value: "http://express-backend-service:3000/"
+
+
+
